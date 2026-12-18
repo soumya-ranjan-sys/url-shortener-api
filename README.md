@@ -138,7 +138,7 @@ Activate it on Windows:
 ### 3. Install dependencies
 
 ```bash
-pip install fastapi "uvicorn[standard]" sqlalchemy pymysql
+pip install fastapi "uvicorn[standard]" sqlalchemy pymysql python-dotenv
 ```
 
 ### 4. Configure MySQL
@@ -149,7 +149,10 @@ Create the database:
 CREATE DATABASE url_shortener;
 ```
 
-Configure your MySQL connection credentials in `app/database.py`.
+Create a `.env` file in the project root directory and add your database connection URL:
+
+```env
+DATABASE_URL=mysql+pymysql://root:YOUR_MYSQL_PASSWORD@localhost:3306/url_shortener
 
 ### 5. Run the application
 
